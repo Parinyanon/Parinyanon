@@ -10,6 +10,7 @@ const afterLogin = safeReturnPath(
 const form = mode === 'dashboard' ? null : document.querySelector('form');
 const message = document.querySelector('#message');
 const submit = form?.querySelector('button[type="submit"]');
+const googleButton = mode === 'login' ? document.querySelector('#google-login') : null;
 let service;
 let client;
 let accountId;
@@ -26,6 +27,7 @@ function status(text, error = false) {
 }
 function busy(value) {
   if (submit) submit.disabled = value;
+  if (googleButton) googleButton.disabled = value;
   form?.setAttribute('aria-busy', String(value));
 }
 function explain(error) {
@@ -106,6 +108,13 @@ async function initialize() {
     }
     if (mode === 'dashboard') {
       if (!session) {
+        const params = new URLSearchParams(location.search);
+        const fragment = new URLSearchParams(location.hash.slice(1));
+        if (params.has('error') || params.has('error_code') || params.has('code') ||
+            fragment.has('error') || fragment.has('error_code')) {
+          location.replace('login.html?oauth_error=1');
+          return;
+        }
         const requested = safeReturnPath(
           `${location.pathname.split('/').at(-1)}${location.search}`,
         );
@@ -130,7 +139,8 @@ async function initialize() {
       }
       status('ตั้งรหัสผ่านใหม่สำหรับบัญชีของคุณ');
     } else {
-      status('');
+      const oauthError = mode === 'login' && new URLSearchParams(location.search).has('oauth_error');
+      status(oauthError ? 'เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองอีกครั้ง' : '', oauthError);
       if (mode === 'login' && session) {
         location.replace(afterLogin);
         return;
@@ -142,6 +152,20 @@ async function initialize() {
     if (!disposed && current === viewRevision) status(explain(error), true);
   }
 }
+
+googleButton?.addEventListener('click', async () => {
+  if (!service || googleButton.disabled || disposed) return;
+  busy(true);
+  status('กำลังเชื่อมต่อ Google…');
+  try {
+    const result = await service.loginWithGoogle();
+    if (!result?.url) throw new Error('Missing OAuth URL');
+    // Supabase redirects to the provider; keep controls disabled until navigation.
+  } catch {
+    status('เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองอีกครั้ง', true);
+    if (!disposed) busy(false);
+  }
+});
 
 form?.addEventListener('submit', async (event) => {
   event.preventDefault();
