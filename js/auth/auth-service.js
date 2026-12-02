@@ -9,6 +9,14 @@ export function createAuthService(client, baseUrl) {
   return {
     session: async () => (await checked(client.auth.getSession())).session,
     login: (email, password) => checked(client.auth.signInWithPassword({ email, password })),
+    loginWithGoogle: () =>
+      checked(client.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: redirect('overview.html'),
+          queryParams: { prompt: 'select_account' },
+        },
+      })),
     register: (email, password, name) =>
       checked(
         client.auth.signUp({
