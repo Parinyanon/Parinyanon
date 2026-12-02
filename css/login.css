@@ -1,4 +1,4 @@
-/* JadNee public login — isolated from the authenticated workspace. */
+/* MyDebt public login — isolated from the authenticated workspace. */
 body[data-page="login"] {
   --login-bg: #f7f8f4;
   --login-ink: #162c27;
@@ -50,18 +50,8 @@ body[data-page="login"] :focus-visible { outline: 3px solid #b77c29; outline-off
 .login-google:hover:not(:disabled) { background: #f3f7f3; border-color: #205b4d; }
 .login-google svg { flex: none; }
 .login-privacy-note { font-size: 12px; color: var(--login-muted); line-height: 1.75; margin: 12px 0 0; }
-.login-divider { display: flex; gap: 12px; align-items: center; font-size: 12px; color: var(--login-muted); margin: 24px 0 8px; }
-.login-divider::before, .login-divider::after { content: ''; height: 1px; background: var(--login-line); flex: 1; }
-.login-legacy summary { cursor: pointer; color: var(--login-green); font-size: 14px; font-weight: 600; padding: 12px 0; }
-.login-legacy form label { color: var(--login-ink); font-size: 13px; margin: 12px 0 6px; }
-body[data-page="login"] .login-legacy input { background: #fff; color: var(--login-ink); border-color: #a7b5aa; min-height: 48px; }
-body[data-page="login"] .login-legacy input::placeholder { color: #68766f; }
-body[data-page="login"] .login-legacy input:focus { outline: 2px solid #205b4d; outline-offset: 1px; }
-body[data-page="login"] .login-legacy .primary { background: #205b4d; color: #fff; border-color: #205b4d; margin-top: 16px; min-height: 48px; font-weight: 600; }
 .login-access #message:not(:empty) { background: #eaf1e9; color: #244d3e; font-size: 13px; }
 .login-access #message[data-error="true"] { background: #fff0ed; color: #9b342d; }
-.login-access .hint { color: var(--login-muted); font-size: 12px; }
-.login-access .form-bottom { font-size: 13px; color: var(--login-muted); margin: 16px 0 8px; }
 .login-legal { border-top: 1px solid var(--login-line); padding-top: 18px; margin: 22px 0 0; color: var(--login-muted); font-size: 12px; line-height: 1.8; }
 .login-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 20px; padding-block: 22px; font-size: 12px; color: var(--login-muted); }
 .login-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
@@ -86,3 +76,26 @@ body[data-page="login"] .login-legacy .primary { background: #205b4d; color: #ff
   .login-brand img { width: 36px; height: 36px; }
   .login-access h2 { font-size: 25px; }
 }
+
+.login-access-kicker { color: var(--login-green); font-size: 12px; font-weight: 600; margin: 0 0 8px; }
+.login-access h2 { font-size: clamp(26px,3vw,34px); }
+.login-access-intro { font-size: 15px; margin-bottom: 28px; }
+.login-google { min-height: 56px; border-color: #83978a; }
+.login-security { display: flex; gap: 10px; align-items: flex-start; margin-top: 20px; color: var(--login-muted); font-size: 13px; }
+.login-security svg { width: 19px; height: 19px; flex: none; color: var(--login-green); margin-top: 3px; }
+.login-security p { margin: 0; line-height: 1.8; }
+.login-account-help { margin: 12px 0 0; color: var(--login-muted); font-size: 12px; line-height: 1.8; }
+.login-features strong { color: #fff; font-weight: 600; font-size: 14px; }
+@media(max-width:850px) {
+  .login-story { display: contents; }
+  .login-main { display: flex; flex-direction: column; padding: 26px; gap: 0; }
+  .login-kicker { color: var(--login-green); margin-bottom: 8px; }
+  .login-story h1 { color: var(--login-ink); }
+  .login-lead { color: var(--login-muted); }
+  .login-access { padding: 24px 0; margin-top: 20px; border-top: 1px solid var(--login-line); }
+  .login-features { order: 2; border-top: 1px solid var(--login-line); padding-top: 20px; margin-top: 0; gap: 14px; }
+  .login-features li { color: var(--login-muted); }
+  .login-features strong { color: var(--login-ink); }
+  .login-features svg { color: var(--login-green); }
+}
+@media(max-width:420px) { .login-main { padding: 22px; } }
